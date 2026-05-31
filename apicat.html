@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cat API</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>¿Qué entendí que era o hace una API?</h1>
+
+        <p>
+            Una API es una herramienta que permite que diferentes aplicaciones se comuniquen entre sí para compartir información, gracias a las API podemos obtener datos de otros sitios web, como imágenes, videos o información, sin tener que crearlos nosotros mismos, en esta tarea utilicé TheCatAPI para mostrar imágenes aleatorias de gatos :).
+        </p>
+
+        <button id="catBoton">Mostrar gato</button>
+
+        <br><br>
+
+        <img id="foto" alt="Imagen de gato">
+
+    </div>
+
+    <script>
+        const boton = document.getElementById("catBoton");
+        const foto = document.getElementById("foto");
+
+        async function obtenerGato() {
+            const respuesta = await fetch("https://api.thecatapi.com/v1/images/search");
+            const datos = await respuesta.json();
+
+            foto.src = datos[0].url;
+        }
+
+        boton.addEventListener("click", obtenerGato);
+
+        obtenerGato();
+    </script>
+
+</body>
+</html>
